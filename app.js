@@ -106,7 +106,7 @@
 
   function setupChart() {
     const cols = info.columns.map((c, i) => ({ ...c, i }));
-    const groups = cols.filter(c => c.type === 'date' || (c.type === 'text' && c.unique < info.rowCount));
+    const groups = cols.filter(c => c.type === 'date' || (c.type === 'text' && !c.isId && c.unique < info.rowCount));
     const numbers = cols.filter(c => c.type === 'number' && !c.isId);
     const groupList = groups.length ? groups : cols;
     const firstText = groupList.find(c => c.type === 'text') || groupList[0];
