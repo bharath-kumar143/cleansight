@@ -153,7 +153,7 @@
       Uniqueness: pct(rows.length ? duplicates / rows.length : 0),
       Consistency: pct((sum('spacing') + sum('casing')) / cells)
     };
-    const score = Math.round(Object.values(dimensions).reduce((a, b) => a + b, 0) / 4);
+    const score = Math.floor(Object.values(dimensions).reduce((a, b) => a + b, 0) / 4);
     return { rowCount: rows.length, columns, duplicates, dimensions, score };
   }
 
