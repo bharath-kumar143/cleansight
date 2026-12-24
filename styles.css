@@ -49,3 +49,19 @@ svg text { fill: var(--muted); font-size: 12px; }
 #tooltip { position: fixed; pointer-events: none; background: var(--ink); color: var(--page); padding: 6px 10px; border-radius: 6px; font-size: 13px; z-index: 10; }
 footer { padding-top: 8px; padding-bottom: 24px; color: var(--muted); font-size: 13px; }
 a { color: var(--accent); }
+.guide ol { margin: 0; padding-left: 20px; }
+.guide li { margin-bottom: 4px; }
+.guide details { margin-top: 8px; }
+.hint { margin: -6px 0 12px; color: var(--muted); }
+fieldset { border: 0; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+#report-out h2 { margin-top: 16px; }
+#report-out h3 { margin: 16px 0 4px; font-size: 15px; }
+.report-table { overflow-x: auto; }
+#report-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+@media print {
+  header, footer, #tooltip, .guide, .load, #results > :not(#report-card), #report-card > :not(#report-out) { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card { border: 0; }
+  th { position: static; }
+}
