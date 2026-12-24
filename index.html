@@ -6,33 +6,32 @@
   <title>CleanSight: check, clean and compare your data</title>
   <meta name="description" content="Data quality score, one-click cleaning, charts and migration reconciliation, all inside your browser.">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="landing.css">
 </head>
 <body>
-  <header>
-    <h1>CleanSight</h1>
-    <p>Check, clean, chart and compare CSV and Excel data. Your files stay in this browser and are never uploaded.</p>
-    <nav>
-      <button class="tab active" data-view="analyze">Analyze a file</button>
-      <button class="tab" data-view="compare">Compare old vs new</button>
-    </nav>
-  </header>
+  <div id="landing-top">
+    <div class="topbar"><div class="logo">Clean<span>Sight</span></div><div><a href="#example-clean">Clean</a><a href="#example-template">Template</a><a href="#example-report">Report</a><a href="#example-compare">Compare</a></div></div>
+    <header class="hero">
+      <h1>Messy spreadsheet?<br>Fix it in minutes.</h1>
+      <p>Clean your data, put it in your format, and get a report. No formulas needed.</p>
+      <button class="cta" data-goal="start">Choose your file</button><a class="cta alt" href="#example-clean">See an example</a>
+      <div class="safe">Works with Excel (.xlsx) and CSV. Your file stays on your computer.</div>
+    </header>
+    <div class="options-grid">
+      <a class="option" href="#example-clean"><b>1. Clean my data</b><span>Fix mistakes in your sheet with one click.</span><em>See example &darr;</em></a>
+      <a class="option" href="#example-template"><b>2. Fill my template</b><span>Turn messy data into a ready-to-use template.</span><em>See example &darr;</em></a>
+      <a class="option" href="#example-report"><b>3. Create my report</b><span>Your data in. Totals and trends out.</span><em>See example &darr;</em></a>
+      <a class="option" href="#example-compare"><b>4. Compare two files</b><span>Check that all your data moved correctly.</span><em>See example &darr;</em></a>
+    </div>
+  </div>
 
   <main>
+    <h2 id="tool-title">Start here</h2>
+    <nav>
+      <button class="tab active" data-view="analyze">Clean, template and report</button>
+      <button class="tab" data-view="compare">Compare old vs new</button>
+    </nav>
     <p id="error" role="alert" hidden></p>
-
-    <div class="card guide">
-      <h2>How it works</h2>
-      <ol>
-        <li><strong>Add a file.</strong> Choose a CSV or Excel (.xlsx) file whose first row holds the column names, or try the sample data.</li>
-        <li><strong>See what is wrong.</strong> You get a quality score and a list of blanks, duplicates and spelling problems.</li>
-        <li><strong>Generate an analysis report.</strong> Say whether your data is already clean. If not, the tool cleans a copy first.</li>
-        <li><strong>Optional:</strong> upload your own template to get the output in your columns.</li>
-      </ol>
-      <p>Moved data between systems? Use <strong>Compare old vs new</strong> to find missing, extra and changed records.</p>
-      <details><summary>Privacy and limits</summary>
-        <p>Files are processed inside your browser and are not uploaded. This is a personal project: check your company's data policy before using customer or company data. Only the first sheet of an Excel file is read, files must be under 10 MB, and old .xls files are not supported.</p>
-      </details>
-    </div>
 
     <section id="analyze">
       <div class="card load">
@@ -143,13 +142,26 @@
     </section>
   </main>
 
+  <div id="landing-more">
+    <div id="examples"></div>
+    <div class="how">
+      <h2>How it works</h2><p class="sub">Three steps. Nothing to install.</p>
+      <div class="steps">
+        <div class="step"><b>1. Add your file</b><br>Excel or CSV, with column names in the first row.</div>
+        <div class="step"><b>2. Pick what you need</b><br>Clean, template, report or compare.</div>
+        <div class="step"><b>3. Download the result</b><br>A tidy file or a report you can save as PDF.</div>
+      </div>
+    </div>
+  </div>
+
   <div id="tooltip" hidden></div>
-  <footer>Built by Bharat Kumar Shedole · <a href="https://github.com/bharath-kumar143" rel="noopener">GitHub</a></footer>
+  <footer>Personal project: check your company's data policy before using work data. Only the first Excel sheet is read; files must be under 10 MB.<br>Built by Bharat Kumar Shedole · <a href="https://github.com/bharath-kumar143" rel="noopener">GitHub</a></footer>
 
   <script src="engine.js"></script>
   <script src="excel.js"></script>
   <script src="samples.js"></script>
   <script src="app.js"></script>
   <script src="report.js"></script>
+  <script src="landing.js"></script>
 </body>
 </html>
