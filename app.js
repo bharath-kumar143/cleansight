@@ -7,6 +7,7 @@
 
   let table = null, info = null, cleaned = null;
   let fileA = null, fileB = null, report = null;
+  window.CleanSight = { current: () => table };
 
   // All user data is inserted with textContent, never as HTML.
   function el(tag, text, cls) {
@@ -54,7 +55,7 @@
     input.value = '';
     if (!file) return null;
     if (file.size > MAX_BYTES) throw new Error('Please use a file under 10 MB.');
-    return { name: file.name, table: E.parseCSV(await file.text()) };
+    return { name: file.name, table: await window.Excel.readTable(file) };
   }
 
   const guard = fn => async (...args) => {
@@ -79,6 +80,7 @@
     $('download').hidden = true;
     $('results').hidden = false;
     render(true);
+    document.dispatchEvent(new CustomEvent('cleansight:load'));
   }
 
   function render(resetChart) {
