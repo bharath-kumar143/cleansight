@@ -10,7 +10,7 @@
 <body>
   <header>
     <h1>CleanSight</h1>
-    <p>Check, clean, chart and compare CSV data. Your files stay in this browser and are never uploaded.</p>
+    <p>Check, clean, chart and compare CSV and Excel data. Your files stay in this browser and are never uploaded.</p>
     <nav>
       <button class="tab active" data-view="analyze">Analyze a file</button>
       <button class="tab" data-view="compare">Compare old vs new</button>
@@ -20,25 +20,59 @@
   <main>
     <p id="error" role="alert" hidden></p>
 
+    <div class="card guide">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Add a file.</strong> Choose a CSV or Excel (.xlsx) file whose first row holds the column names, or try the sample data.</li>
+        <li><strong>See what is wrong.</strong> You get a quality score and a list of blanks, duplicates and spelling problems.</li>
+        <li><strong>Generate an analysis report.</strong> Say whether your data is already clean. If not, the tool cleans a copy first.</li>
+        <li><strong>Optional:</strong> upload your own template to get the output in your columns.</li>
+      </ol>
+      <p>Moved data between systems? Use <strong>Compare old vs new</strong> to find missing, extra and changed records.</p>
+      <details><summary>Privacy and limits</summary>
+        <p>Files are processed inside your browser and are not uploaded. This is a personal project: check your company's data policy before using customer or company data. Only the first sheet of an Excel file is read, files must be under 10 MB, and old .xls files are not supported.</p>
+      </details>
+    </div>
+
     <section id="analyze">
       <div class="card load">
-        <label class="btn primary">Choose CSV file<input type="file" id="file" accept=".csv,.tsv,.txt" hidden></label>
+        <label class="btn primary">Choose CSV or Excel file<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx" hidden></label>
         <button class="btn" id="sample">Try sample data</button>
         <span id="filename" class="muted"></span>
       </div>
 
       <div id="results" hidden>
         <div class="tiles" id="tiles"></div>
+
+        <div class="card" id="report-card">
+          <h2>Generate analysis report</h2>
+          <p class="hint">Totals, breakdowns, monthly trend and data notes for your file, for example a sales report.</p>
+          <fieldset>
+            <legend>Is your data already clean?</legend>
+            <label><input type="radio" name="clean-state" value="check" checked> Not sure, check it for me</label>
+            <label><input type="radio" name="clean-state" value="no"> No, clean it first</label>
+            <label><input type="radio" name="clean-state" value="yes"> Yes, use it as it is</label>
+          </fieldset>
+          <button class="btn primary" id="make-report">Generate analysis report</button>
+          <div id="report-actions" hidden>
+            <button class="btn" id="print-report">Print or save as PDF</button>
+            <button class="btn" id="save-report">Download report</button>
+            <button class="btn" id="save-data">Download data used</button>
+          </div>
+          <div id="report-out"></div>
+        </div>
         <div class="card">
           <h2>What to fix</h2>
           <ul id="insights"></ul>
         </div>
         <div class="card">
           <h2>Columns</h2>
+          <p class="hint">What the tool found in each column. Invalid means the value does not fit the column type. Unusual means far outside the normal range.</p>
           <div class="scroll"><table id="columns"></table></div>
         </div>
         <div class="card">
           <h2>Clean the data</h2>
+          <p class="hint">Tick the fixes you want, then click Clean. Your original file is not changed.</p>
           <div class="options">
             <label><input type="checkbox" id="opt-trim" checked> Trim extra spaces</label>
             <label><input type="checkbox" id="opt-casing" checked> Unify spelling case</label>
@@ -52,6 +86,7 @@
         </div>
         <div class="card">
           <h2>Chart</h2>
+          <p class="hint">Pick what to group by and what to measure. Point at a bar to see the exact value.</p>
           <div class="options">
             <label>Group by <select id="group"></select></label>
             <label>Measure <select id="fn">
@@ -65,6 +100,14 @@
           <details><summary>Show as table</summary><div class="scroll"><table id="chart-table"></table></div></details>
         </div>
         <div class="card">
+          <h2>Output in your own template <span class="muted">(optional)</span></h2>
+          <p class="hint">Upload a CSV or Excel file that has the column names you want. Match the columns, then download your data in that layout as CSV. To use cleaned data, click Clean first.</p>
+          <label class="btn">Choose template<input type="file" id="template-file" accept=".csv,.tsv,.txt,.xlsx" hidden></label>
+          <span id="template-name" class="muted">no template chosen</span>
+          <div id="template-pairs" class="pairs"></div>
+          <button class="btn primary" id="template-download" hidden>Download in template format</button>
+        </div>
+        <div class="card">
           <h2>Preview <span class="muted">(first 20 rows)</span></h2>
           <div class="scroll"><table id="preview"></table></div>
         </div>
@@ -75,9 +118,9 @@
       <div class="card">
         <p class="muted">After moving data between systems, check that every record arrived unchanged.</p>
         <div class="load">
-          <label class="btn primary">Old system CSV<input type="file" id="file-a" accept=".csv,.tsv,.txt" hidden></label>
+          <label class="btn primary">Old system file<input type="file" id="file-a" accept=".csv,.tsv,.txt,.xlsx" hidden></label>
           <span id="name-a" class="muted">not chosen</span>
-          <label class="btn primary">New system CSV<input type="file" id="file-b" accept=".csv,.tsv,.txt" hidden></label>
+          <label class="btn primary">New system file<input type="file" id="file-b" accept=".csv,.tsv,.txt,.xlsx" hidden></label>
           <span id="name-b" class="muted">not chosen</span>
           <button class="btn" id="sample-compare">Try sample files</button>
         </div>
@@ -104,7 +147,9 @@
   <footer>Built by Bharat Kumar Shedole · <a href="https://github.com/bharath-kumar143" rel="noopener">GitHub</a></footer>
 
   <script src="engine.js"></script>
+  <script src="excel.js"></script>
   <script src="samples.js"></script>
   <script src="app.js"></script>
+  <script src="report.js"></script>
 </body>
 </html>
