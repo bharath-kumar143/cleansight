@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanSight: check, clean and compare your data</title>
+  <meta name="description" content="Data quality score, one-click cleaning, charts and migration reconciliation, all inside your browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>CleanSight</h1>
+    <p>Check, clean, chart and compare CSV data. Your files stay in this browser and are never uploaded.</p>
+    <nav>
+      <button class="tab active" data-view="analyze">Analyze a file</button>
+      <button class="tab" data-view="compare">Compare old vs new</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="error" role="alert" hidden></p>
+
+    <section id="analyze">
+      <div class="card load">
+        <label class="btn primary">Choose CSV file<input type="file" id="file" accept=".csv,.tsv,.txt" hidden></label>
+        <button class="btn" id="sample">Try sample data</button>
+        <span id="filename" class="muted"></span>
+      </div>
+
+      <div id="results" hidden>
+        <div class="tiles" id="tiles"></div>
+        <div class="card">
+          <h2>What to fix</h2>
+          <ul id="insights"></ul>
+        </div>
+        <div class="card">
+          <h2>Columns</h2>
+          <div class="scroll"><table id="columns"></table></div>
+        </div>
+        <div class="card">
+          <h2>Clean the data</h2>
+          <div class="options">
+            <label><input type="checkbox" id="opt-trim" checked> Trim extra spaces</label>
+            <label><input type="checkbox" id="opt-casing" checked> Unify spelling case</label>
+            <label><input type="checkbox" id="opt-formats" checked> Standardise numbers and dates</label>
+            <label><input type="checkbox" id="opt-dedupe" checked> Remove duplicate rows</label>
+            <label><input type="checkbox" id="opt-fill"> Fill blanks (median / "Unknown")</label>
+          </div>
+          <button class="btn primary" id="clean">Clean</button>
+          <button class="btn" id="download" hidden>Download cleaned CSV</button>
+          <p id="changes" class="muted"></p>
+        </div>
+        <div class="card">
+          <h2>Chart</h2>
+          <div class="options">
+            <label>Group by <select id="group"></select></label>
+            <label>Measure <select id="fn">
+              <option value="sum">Sum of</option>
+              <option value="avg">Average of</option>
+              <option value="count">Count of rows</option>
+            </select></label>
+            <label id="value-label">Column <select id="value"></select></label>
+          </div>
+          <div id="chart"></div>
+          <details><summary>Show as table</summary><div class="scroll"><table id="chart-table"></table></div></details>
+        </div>
+        <div class="card">
+          <h2>Preview <span class="muted">(first 20 rows)</span></h2>
+          <div class="scroll"><table id="preview"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" hidden>
+      <div class="card">
+        <p class="muted">After moving data between systems, check that every record arrived unchanged.</p>
+        <div class="load">
+          <label class="btn primary">Old system CSV<input type="file" id="file-a" accept=".csv,.tsv,.txt" hidden></label>
+          <span id="name-a" class="muted">not chosen</span>
+          <label class="btn primary">New system CSV<input type="file" id="file-b" accept=".csv,.tsv,.txt" hidden></label>
+          <span id="name-b" class="muted">not chosen</span>
+          <button class="btn" id="sample-compare">Try sample files</button>
+        </div>
+      </div>
+      <div class="card" id="mapping" hidden>
+        <h2>Match the columns</h2>
+        <label>Unique ID column <select id="key"></select></label>
+        <div id="pairs" class="pairs"></div>
+        <button class="btn primary" id="run">Compare</button>
+      </div>
+      <div id="report" hidden>
+        <div class="tiles" id="compare-tiles"></div>
+        <div class="card">
+          <h2>Differences</h2>
+          <button class="btn" id="download-report">Download full report</button>
+          <p id="report-note" class="muted"></p>
+          <div class="scroll"><table id="issues"></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" hidden></div>
+  <footer>Built by Bharat Kumar Shedole · <a href="https://github.com/bharath-kumar143" rel="noopener">GitHub</a></footer>
+
+  <script src="engine.js"></script>
+  <script src="samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
